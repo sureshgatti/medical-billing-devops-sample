@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medical-billing-app
+  namespace: medical-billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: medical-billing-app
+  template:
+    metadata:
+      labels:
+        app: medical-billing-app
+    spec:
+      containers:
+      - name: medical-billing-app
+        image: 015800952701.dkr.ecr.ap-south-1.amazonaws.com/medical-billing-app:latest
+        ports:
+        - containerPort: 8081
